@@ -86,6 +86,8 @@ Un site vitrine associatif rapide et accessible, qui répond en moins de 30 seco
 | `05-migration-redirections.md` | Tableau de redirections 301/410, migration des contenus, checklist de lancement |
 | `06-planning-recette.md` | Phases, charges, recette, formation, maintenance |
 | `07-collecte-contenus.md` | Checklist à remplir par le client (clubs, tarifs, photos, accès) |
+| `08-email-client.md` | Email de présentation du dossier au client |
+| `09-etat-davancement.md` | État des travaux, décisions, points bloqués et prochaines étapes |
 
 ---
 
