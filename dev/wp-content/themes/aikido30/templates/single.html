@@ -1,0 +1,35 @@
+<!-- wp:template-part {"slug":"header","className":"site-header-wrapper"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"wp--skip-link--target","className":"site-main","layout":{"type":"constrained"}} -->
+<main id="wp--skip-link--target" class="wp-block-group site-main">
+	<!-- wp:shortcode -->[aikido30_breadcrumb]<!-- /wp:shortcode -->
+
+	<!-- wp:group {"className":"article-header","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group article-header">
+		<!-- wp:post-terms {"term":"category","className":"card-category"} /-->
+		<!-- wp:post-title {"level":1} /-->
+		<!-- wp:group {"className":"article-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+		<div class="wp-block-group article-meta">
+			<!-- wp:post-date /-->
+			<!-- wp:post-author-name {"isLink":false} /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:post-featured-image {"isLink":false,"aspectRatio":"16/9"} /-->
+	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+
+	<!-- wp:post-terms {"term":"post_tag","className":"article-tags","separator":" · "} /-->
+
+	<!-- wp:separator {"className":"is-style-wide"} -->
+	<hr class="wp-block-separator has-alpha-channel-opacity is-style-wide"/>
+	<!-- /wp:separator -->
+
+	<!-- wp:paragraph {"className":"article-back"} -->
+	<p class="article-back"><a href="/actualites/">← Toutes les actualités</a></p>
+	<!-- /wp:paragraph -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

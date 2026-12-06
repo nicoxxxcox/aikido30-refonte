@@ -1,0 +1,2000 @@
+/*
+Theme Name: aikido30
+Theme URI: https://www.aikido30.fr/
+Author: aikido30
+Description: Thème bloc natif pour le site aikido30 — l'aïkido dans le Gard.
+Version: 0.5.0
+Requires at least: 6.6
+Tested up to: 6.9
+Requires PHP: 8.3
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: aikido30
+Tags: block-theme, full-site-editing, accessibility-ready
+*/
+
+/* ------------------------------------------------------------
+   1. Base
+   ------------------------------------------------------------ */
+:root {
+  --a30-ink: var(--wp--preset--color--ink, #141414);
+  --a30-slate: var(--wp--preset--color--slate, #4a4a4a);
+  --a30-washi: var(--wp--preset--color--washi, #f7f3ec);
+  --a30-white: var(--wp--preset--color--white, #ffffff);
+  --a30-red: var(--wp--preset--color--red, #c8102e);
+  --a30-red-dark: var(--wp--preset--color--red-dark, #8e0b20);
+  --a30-sand: var(--wp--preset--color--sand, #d9cdbf);
+  --a30-line: var(--wp--preset--color--line, #e7e1d8);
+  --a30-max: 1200px;
+  --a30-radius: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: var(--a30-washi);
+  color: var(--a30-ink);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--a30-red);
+  color: #fff;
+}
+
+/* Lien d'évitement */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  padding: 1rem 1.5rem;
+  background: var(--a30-ink);
+  color: #fff;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* ------------------------------------------------------------
+   2. Typographie & utilitaires
+   ------------------------------------------------------------ */
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--a30-red);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow--light {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.is-style-lead {
+  max-width: 60ch;
+  color: var(--a30-slate);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.section--ink .is-style-lead,
+.section--ink p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.text-link,
+.section-header__link a,
+.club-card__link a,
+.card-link,
+.article-back a {
+  color: var(--a30-red);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.text-link:hover,
+.section-header__link a:hover,
+.club-card__link a:hover,
+.card-link:hover,
+.article-back a:hover {
+  color: var(--a30-red-dark);
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------
+   3. Structure
+   ------------------------------------------------------------ */
+.site-main {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.site-main--home {
+  margin-top: 0;
+  padding-top: 0;
+  padding-right: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+}
+
+.site-main:not(.site-main--home) {
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.site-main--wide,
+.site-main--club,
+.site-main--discipline,
+.site-main--archive {
+  padding-top: 2.5rem;
+}
+
+.section {
+  padding: 6rem 1.5rem;
+}
+
+.section--white {
+  background: var(--a30-white);
+}
+
+.section--washi {
+  background: var(--a30-washi);
+}
+
+.section--ink {
+  background: var(--a30-ink);
+  color: #fff;
+}
+
+.section-header {
+  max-width: 760px;
+  margin-bottom: 3rem;
+}
+
+.section-header--split {
+  display: flex;
+  max-width: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.section-header--split > .wp-block-group {
+  max-width: 760px;
+}
+
+.section-header__link {
+  flex: none;
+  margin: 0 0 0.35rem;
+  font-size: 0.9375rem;
+}
+
+.page-title {
+  margin-bottom: 2rem;
+}
+
+/* ------------------------------------------------------------
+   4. Header & navigation
+   ------------------------------------------------------------ */
+.site-header-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.site-header {
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--a30-line);
+}
+
+.site-header__inner {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.site-brand {
+  flex: none;
+}
+
+.site-brand .wp-block-site-title {
+  margin: 0;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site-brand .wp-block-site-title a {
+  color: var(--a30-ink);
+  text-decoration: none;
+}
+
+.site-brand .wp-block-site-title a::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.45rem;
+  background: var(--a30-red);
+  vertical-align: 0.05em;
+}
+
+.site-nav {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.site-nav .wp-block-navigation {
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.site-nav .wp-block-navigation__container {
+  gap: 0.25rem;
+}
+
+.site-nav .wp-block-navigation-item__content {
+  padding: 0.45rem 0.55rem;
+  color: var(--a30-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav .wp-block-navigation-item__content:hover,
+.site-nav .wp-block-navigation-item__content:focus {
+  color: var(--a30-red);
+}
+
+.site-nav .wp-block-navigation-item__content[aria-current="page"] {
+  color: var(--a30-red);
+  box-shadow: inset 0 -2px 0 var(--a30-red);
+}
+
+/* Sous-menus */
+.site-nav .wp-block-navigation__submenu-container {
+  min-width: 240px;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+  box-shadow: 0 12px 30px rgba(20, 20, 20, 0.08);
+}
+
+.site-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9375rem;
+}
+
+/* CTA dans la navigation */
+.site-nav .nav-cta > .wp-block-navigation-item__content,
+.site-nav .nav-cta .wp-block-navigation-item__content {
+  margin-left: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  background: var(--a30-red);
+  color: #fff;
+  font-weight: 600;
+}
+
+.site-nav .nav-cta > .wp-block-navigation-item__content:hover,
+.site-nav .nav-cta > .wp-block-navigation-item__content:focus,
+.site-nav .nav-cta .wp-block-navigation-item__content:hover,
+.site-nav .nav-cta .wp-block-navigation-item__content:focus {
+  background: var(--a30-red-dark);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Bouton menu mobile */
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close {
+  color: var(--a30-ink);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open {
+  background: var(--a30-washi);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+  gap: 0.5rem;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .nav-cta > .wp-block-navigation-item__content {
+  display: inline-block;
+  margin-left: 0;
+  margin-top: 1rem;
+  font-size: 1.05rem;
+}
+
+/* ------------------------------------------------------------
+   5. Hero
+   ------------------------------------------------------------ */
+.hero-home {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-home .wp-block-cover__inner-container {
+  width: 100%;
+  padding-top: 6rem;
+  padding-bottom: 3rem;
+}
+
+.hero-home__content {
+  max-width: 1200px;
+}
+
+.hero-home__title {
+  max-width: 15ch;
+  margin: 0 0 1.25rem;
+  color: #fff;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 0.98;
+}
+
+.hero-home__lead {
+  max-width: 52ch;
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.hero-home__actions {
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.hero-outline .wp-block-button__link {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.hero-outline .wp-block-button__link:hover,
+.hero-outline .wp-block-button__link:focus {
+  background: #fff;
+  color: var(--a30-ink);
+  border-color: #fff;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-end;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hero-stat__number {
+  margin: 0;
+  color: #fff;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.hero-stat__number sup {
+  font-size: 0.9rem;
+  vertical-align: super;
+}
+
+.hero-stat__label {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------
+   6. Piliers
+   ------------------------------------------------------------ */
+.pillars {
+  gap: 2rem;
+}
+
+.pillar {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--a30-ink);
+}
+
+.pillar__number {
+  margin: 0 0 0.75rem;
+  color: var(--a30-red);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.pillar h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.pillar p:last-child {
+  margin-bottom: 0;
+  color: var(--a30-slate);
+}
+
+/* ------------------------------------------------------------
+   7. Cartes
+   ------------------------------------------------------------ */
+.card-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.card-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.discipline-card {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.75rem;
+  background: var(--a30-ink);
+  color: #fff;
+  border: 1px solid transparent;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.discipline-card--aikido {
+  background: linear-gradient(145deg, #1c1c1c 0%, #3a3a3a 100%);
+}
+
+.discipline-card--jeunes {
+  background: linear-gradient(145deg, #8e0b20 0%, #c8102e 100%);
+}
+
+.discipline-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--a30-red);
+}
+
+.discipline-card a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.discipline-card__index {
+  margin: 0 0 auto;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.discipline-card h3 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.discipline-card__meta {
+  margin: 0 0 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.875rem;
+}
+
+.discipline-card__link {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.club-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+}
+
+.club-card__media {
+  display: flex;
+  min-height: 180px;
+  align-items: flex-end;
+  padding: 1.5rem;
+  color: #fff;
+}
+
+.club-card__media--poulx {
+  background: linear-gradient(135deg, #8e0b20 0%, #c8102e 100%);
+}
+
+.club-card__media--gervasy {
+  background: linear-gradient(135deg, #0f2f45 0%, #1b4f72 100%);
+}
+
+.club-card__city {
+  margin: 0;
+  color: #fff;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.club-card__body {
+  padding: 1.5rem;
+}
+
+.club-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.club-card h3 a {
+  color: var(--a30-ink);
+  text-decoration: none;
+}
+
+.club-card h3 a:hover {
+  color: var(--a30-red);
+}
+
+.club-card__days {
+  margin: 0.75rem 0;
+  color: var(--a30-red);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.club-card__link {
+  margin: 0;
+}
+
+/* Événements & articles (Query Loop) */
+.event-grid .wp-block-post-template,
+.post-grid .wp-block-post-template {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+  border-top: 3px solid var(--a30-red);
+}
+
+.event-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.event-card h3 a {
+  color: var(--a30-ink);
+  text-decoration: none;
+}
+
+.event-card h3 a:hover {
+  color: var(--a30-red);
+}
+
+.event-card .wp-block-post-excerpt {
+  color: var(--a30-slate);
+  font-size: 0.9375rem;
+}
+
+.event-card .wp-block-read-more {
+  margin-top: auto;
+  color: var(--a30-red);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.event-date {
+  margin: 0;
+  color: var(--a30-red);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+}
+
+.post-card .wp-block-post-featured-image {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.post-card .wp-block-post-featured-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-card__body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.card-category a,
+.post-card .wp-block-post-terms a {
+  color: var(--a30-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.post-card h3 {
+  margin: 0.5rem 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.post-card h3 a {
+  color: var(--a30-ink);
+  text-decoration: none;
+}
+
+.post-card h3 a:hover {
+  color: var(--a30-red);
+}
+
+.post-card .wp-block-post-date {
+  color: var(--a30-slate);
+  font-size: 0.8125rem;
+}
+
+.post-card .wp-block-post-excerpt {
+  color: var(--a30-slate);
+  font-size: 0.9375rem;
+}
+
+/* ------------------------------------------------------------
+   8. Tableaux
+   ------------------------------------------------------------ */
+.wp-block-table {
+  overflow-x: auto;
+}
+
+.wp-block-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.wp-block-table th,
+.wp-block-table td {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--a30-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.wp-block-table th {
+  background: var(--a30-washi);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wp-block-table tbody tr:nth-child(even) {
+  background: #faf8f4;
+}
+
+.wp-block-table td:first-child {
+  font-weight: 600;
+  hyphens: none;
+}
+
+.wp-block-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------
+   9. Fils d'Ariane, en-têtes de page
+   ------------------------------------------------------------ */
+.breadcrumb {
+  margin-bottom: 1.5rem;
+  color: var(--a30-slate);
+  font-size: 0.8125rem;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb li {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.breadcrumb li + li::before {
+  content: "›";
+  color: var(--a30-sand);
+}
+
+.breadcrumb a {
+  color: var(--a30-slate);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--a30-red);
+}
+
+.page-hero {
+  padding: 0.5rem 0 2.5rem;
+}
+
+.page-hero .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.archive-header {
+  margin-bottom: 3rem;
+}
+
+.archive-header h1 {
+  margin-bottom: 1rem;
+}
+
+/* ------------------------------------------------------------
+   10. Article
+   ------------------------------------------------------------ */
+.article-header {
+  max-width: 800px;
+  margin: 0 auto 2rem;
+}
+
+.article-header h1 {
+  margin: 0.5rem 0 1rem;
+}
+
+.article-meta {
+  gap: 1rem;
+  color: var(--a30-slate);
+  font-size: 0.875rem;
+}
+
+.article-meta > * {
+  margin: 0;
+}
+
+.wp-block-post-featured-image {
+  margin: 0 auto 2.5rem;
+}
+
+.wp-block-post-featured-image img {
+  width: 100%;
+  height: auto;
+}
+
+.article-back {
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+}
+
+/* ------------------------------------------------------------
+   11. Fiche événement
+   ------------------------------------------------------------ */
+.event-single {
+  margin-bottom: 2rem;
+}
+
+.event-single h1 {
+  margin: 0.25rem 0 1rem;
+}
+
+.event-infos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+}
+
+.event-infos dt {
+  color: var(--a30-slate);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.event-infos dd {
+  margin: 0;
+}
+
+.event-infos a {
+  color: var(--a30-red);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   12. FAQ
+   ------------------------------------------------------------ */
+.faq {
+  max-width: 840px;
+}
+
+.faq details {
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+}
+
+.faq details[open] {
+  border-color: var(--a30-red);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.faq details p {
+  margin: 0.75rem 0 0;
+  color: var(--a30-slate);
+}
+
+/* ------------------------------------------------------------
+   13. Bandeau CTA
+   ------------------------------------------------------------ */
+.cta-band {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.cta-band__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-band h2 {
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.cta-band p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cta-band .wp-block-buttons {
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------
+   14. Pied de page
+   ------------------------------------------------------------ */
+.site-footer {
+  padding: 4rem 1.5rem 1.5rem;
+  background: var(--a30-ink);
+  color: #fff;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 3rem;
+  max-width: var(--a30-max);
+  margin: 0 auto;
+}
+
+.footer-brand .wp-block-site-title {
+  margin: 0 0 0.75rem;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.footer-brand .wp-block-site-title a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer-brand .wp-block-site-title a::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.45rem;
+  background: var(--a30-red);
+  vertical-align: 0.05em;
+}
+
+.footer-baseline {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9375rem;
+}
+
+.footer-social a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer-col h3 {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-col a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-legal {
+  max-width: var(--a30-max);
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8125rem;
+}
+
+.footer-legal p {
+  margin: 0;
+}
+
+.footer-legal a {
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+}
+
+.footer-legal a:hover {
+  color: #fff;
+}
+
+/* ------------------------------------------------------------
+   15. Formulaires (Fluent Forms)
+   ------------------------------------------------------------ */
+.fluentform .ff-el-input--label label,
+.fluentform label {
+  color: var(--a30-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.fluentform input[type="text"],
+.fluentform input[type="email"],
+.fluentform input[type="tel"],
+.fluentform input[type="number"],
+.fluentform input[type="date"],
+.fluentform select,
+.fluentform textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+  border-radius: 0;
+  color: var(--a30-ink);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.fluentform input:focus,
+.fluentform select:focus,
+.fluentform textarea:focus {
+  border-color: var(--a30-red);
+  outline: 2px solid rgba(200, 16, 46, 0.15);
+  outline-offset: 0;
+}
+
+.fluentform .ff-btn-submit,
+.fluentform button[type="submit"] {
+  padding: 0.85rem 1.5rem;
+  background: var(--a30-red);
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.fluentform .ff-btn-submit:hover,
+.fluentform button[type="submit"]:hover {
+  background: var(--a30-red-dark);
+}
+
+.footer-newsletter .fluentform input[type="email"] {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.footer-newsletter .fluentform .ff-el-input--label label,
+.footer-newsletter .fluentform label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-newsletter .fluentform .ff-btn-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* ------------------------------------------------------------
+   16. Boutons & blocs
+   ------------------------------------------------------------ */
+.wp-block-button__link {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+  background: transparent;
+  color: var(--a30-ink);
+  border: 1px solid var(--a30-ink);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:hover,
+.wp-block-button.is-style-outline .wp-block-button__link:focus {
+  background: var(--a30-ink);
+  color: #fff;
+}
+
+.wp-block-separator {
+  border-color: var(--a30-line);
+}
+
+.wp-block-search__input {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--a30-line);
+  border-radius: 0;
+}
+
+.wp-block-search__button {
+  border-radius: 0;
+}
+
+/* Pagination */
+.wp-block-query-pagination {
+  margin-top: 3rem;
+}
+
+.wp-block-query-pagination a,
+.wp-block-query-pagination .page-numbers {
+  display: inline-flex;
+  min-width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.5rem;
+  border: 1px solid var(--a30-line);
+  color: var(--a30-ink);
+  text-decoration: none;
+}
+
+.wp-block-query-pagination .current {
+  background: var(--a30-ink);
+  border-color: var(--a30-ink);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------
+   17. Accessibilité
+   ------------------------------------------------------------ */
+:focus-visible {
+  outline: 2px solid var(--a30-ink);
+  outline-offset: 2px;
+}
+
+.wp-block-navigation-item__content:focus-visible,
+.wp-block-button__link:focus-visible {
+  outline: 2px solid var(--a30-red);
+  outline-offset: 2px;
+}
+
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  border: 0;
+  word-wrap: normal !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   18. Responsive
+   ------------------------------------------------------------ */
+@media (max-width: 1024px) {
+  .card-grid--3,
+  .event-grid .wp-block-post-template,
+  .post-grid .wp-block-post-template {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-stats {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 781px) {
+  .site-header {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .site-main:not(.site-main--home) {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .site-header__inner {
+    min-height: 64px;
+    gap: 0.75rem;
+  }
+
+  .site-brand .wp-block-site-title {
+    font-size: 1.15rem;
+  }
+
+  .site-nav {
+    flex: none;
+  }
+
+  .section {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-header--split {
+    display: block;
+  }
+
+  .section-header__link {
+    margin-top: 1rem;
+  }
+
+  .hero-home {
+    min-height: 560px !important;
+  }
+
+  .hero-home .wp-block-cover__inner-container {
+    padding-top: 5rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-home__title {
+    max-width: none;
+  }
+
+  .hero-home__lead {
+    font-size: 1.0625rem;
+  }
+
+  .hero-home__actions {
+    margin-bottom: 2rem;
+  }
+
+  .hero-stats {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-top: 1.25rem;
+  }
+
+  .hero-stat__number {
+    font-size: 1.5rem;
+  }
+
+  .card-grid--3,
+  .card-grid--2,
+  .event-grid .wp-block-post-template,
+  .post-grid .wp-block-post-template {
+    grid-template-columns: 1fr;
+  }
+
+  .discipline-card {
+    min-height: 220px;
+  }
+
+  .club-card__media {
+    min-height: 140px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-legal {
+    display: block;
+  }
+
+  .footer-legal p + p {
+    margin-top: 0.5rem;
+  }
+
+  .event-infos {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .event-infos dd {
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-band {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .site-main {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .site-main--home {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-home__actions .wp-block-button,
+  .cta-band .wp-block-button {
+    width: 100%;
+  }
+
+  .hero-home__actions .wp-block-button__link,
+  .cta-band .wp-block-button__link {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .wp-block-table th,
+  .wp-block-table td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   19. Enseignants, étapes, galerie
+   ------------------------------------------------------------ */
+.teacher-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.teacher {
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+}
+
+.teacher__initials {
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 1rem;
+  background: var(--a30-ink);
+  color: #fff;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.teacher h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.teacher__role {
+  margin: 0 0 0.75rem;
+  color: var(--a30-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.teacher p:last-child {
+  margin-bottom: 0;
+  color: var(--a30-slate);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 3rem;
+}
+
+.step {
+  padding-top: 1rem;
+  border-top: 2px solid var(--a30-ink);
+}
+
+.step__number {
+  margin: 0 0 0.5rem;
+  color: var(--a30-red);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.step h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.step p:last-child {
+  margin-bottom: 0;
+  color: var(--a30-slate);
+}
+
+.contact-grid {
+  gap: 3rem;
+}
+
+.a30-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.a30-gallery .wp-block-image {
+  margin: 0;
+}
+
+.a30-gallery img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.wp-block-table tbody th {
+  background: transparent;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 781px) {
+  .teacher-grid,
+  .steps,
+  .a30-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------
+   20. Corrections de composition
+   ------------------------------------------------------------ */
+.hero-home__content {
+  width: 100%;
+  max-width: 1200px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.hero-home__title,
+.hero-home__lead {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.hero-home__lead {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.section .section-header {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.hero-home .hero-outline .wp-block-button__link,
+.cta-band .hero-outline .wp-block-button__link {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.hero-home .hero-outline .wp-block-button__link:hover,
+.hero-home .hero-outline .wp-block-button__link:focus,
+.cta-band .hero-outline .wp-block-button__link:hover,
+.cta-band .hero-outline .wp-block-button__link:focus {
+  background: #fff;
+  color: var(--a30-ink);
+  border-color: #fff;
+}
+
+.section .section-header {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+.section .section-header--split {
+  justify-content: space-between;
+}
+
+.section .section-header--split > .wp-block-group {
+  margin-left: 0 !important;
+}
+
+.section .section-header--split > .section-header__link {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+/* Menu mobile : liste lisible, sous-menus à plat */
+.wp-block-navigation__responsive-container.is-menu-open {
+  padding: 1.5rem;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+  width: 100%;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.25rem;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container > .wp-block-navigation-item {
+  width: 100%;
+  text-align: left;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0;
+  text-align: left;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+  position: static;
+  display: flex;
+  width: 100% !important;
+  flex-direction: column;
+  margin-left: 0 !important;
+  padding: 0.25rem 0 0.75rem 1rem !important;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+  padding: 0.35rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .nav-cta {
+  width: 100%;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .nav-cta > .wp-block-navigation-item__content {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+  text-align: center;
+}
+
+/* Boutons Fluent Forms : forcer la couleur de la charte */
+.fluentform {
+  --fluentform-primary: #c8102e;
+}
+
+.fluentform .ff-btn-submit,
+.fluentform button[type="submit"] {
+  background-color: var(--a30-red) !important;
+  border-color: var(--a30-red) !important;
+  color: #fff !important;
+}
+
+.fluentform .ff-btn-submit:hover,
+.fluentform .ff-btn-submit:focus,
+.fluentform button[type="submit"]:hover,
+.fluentform button[type="submit"]:focus {
+  background-color: var(--a30-red-dark) !important;
+  border-color: var(--a30-red-dark) !important;
+  color: #fff !important;
+}
+
+/* FAQ alignée avec son titre */
+.faq {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* Cartes de hauteur égale */
+.post-grid .wp-block-post,
+.event-grid .wp-block-post {
+  display: flex;
+}
+
+.post-grid .post-card,
+.event-grid .event-card {
+  width: 100%;
+}
+
+/* Colonnes de contenu alignées à gauche avec le titre de page */
+.container--left {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* FAQ : aligner les accordéons sur le titre */
+.faq .wp-block-details {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* Le conteneur de section ne doit pas ajouter de padding horizontal */
+.section__inner {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+.section .section__inner {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* ------------------------------------------------------------
+   21. Formulaire d'inscription
+   ------------------------------------------------------------ */
+.a30-registration-wrap {
+  margin-top: 1.5rem;
+}
+
+.a30-registration {
+  margin: 0;
+}
+
+.a30-progress {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--a30-line);
+}
+
+.a30-progress li {
+  flex: 1;
+  padding: 0 0 0.9rem;
+  border-bottom: 2px solid transparent;
+  color: var(--a30-slate);
+  font-size: 0.875rem;
+}
+
+.a30-progress li span {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--a30-red);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.a30-progress li.is-active {
+  border-bottom-color: var(--a30-red);
+  color: var(--a30-ink);
+}
+
+.a30-progress li.is-done {
+  border-bottom-color: var(--a30-ink);
+  color: var(--a30-ink);
+}
+
+.a30-step {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.a30-step legend {
+  margin-bottom: 1.5rem;
+  padding: 0;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.a30-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.a30-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.a30-field--full {
+  grid-column: 1 / -1;
+}
+
+.a30-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.a30-field input,
+.a30-field select,
+.a30-field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+  border-radius: 0;
+  color: var(--a30-ink);
+  font: inherit;
+}
+
+.a30-field input:focus,
+.a30-field select:focus,
+.a30-field textarea:focus {
+  border-color: var(--a30-red);
+  outline: 2px solid rgba(200, 16, 46, 0.15);
+  outline-offset: 0;
+}
+
+.a30-field textarea {
+  resize: vertical;
+}
+
+.a30-required {
+  color: var(--a30-red);
+}
+
+.a30-help {
+  margin: 0.5rem 0 0;
+  color: var(--a30-slate);
+  font-size: 0.8125rem;
+}
+
+.a30-price {
+  margin-top: 0.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--a30-washi);
+  border-left: 3px solid var(--a30-red);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.a30-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.a30-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  background: var(--a30-red);
+  border: 1px solid var(--a30-red);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.a30-button:hover,
+.a30-button:focus {
+  background: var(--a30-red-dark);
+  border-color: var(--a30-red-dark);
+  color: #fff;
+}
+
+.a30-button--ghost {
+  background: transparent;
+  border-color: var(--a30-ink);
+  color: var(--a30-ink);
+}
+
+.a30-button--ghost:hover,
+.a30-button--ghost:focus {
+  background: var(--a30-ink);
+  border-color: var(--a30-ink);
+  color: #fff;
+}
+
+.a30-guardian {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  background: var(--a30-washi);
+  border: 1px solid var(--a30-line);
+}
+
+.a30-guardian legend {
+  padding: 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.a30-consents {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.a30-check {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.a30-check input {
+  margin-top: 0.2rem;
+  flex: none;
+}
+
+.a30-payment {
+  margin: 1.5rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.a30-payment legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.a30-radio-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.a30-radio-card {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+  cursor: pointer;
+}
+
+.a30-radio-card input {
+  margin-top: 0.2rem;
+  flex: none;
+}
+
+.a30-radio-card span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.a30-radio-card small {
+  color: var(--a30-slate);
+  font-size: 0.8125rem;
+}
+
+.a30-radio-card:has(input:checked) {
+  border-color: var(--a30-red);
+  box-shadow: inset 0 0 0 1px var(--a30-red);
+}
+
+.a30-offline-choice {
+  margin-top: 0.75rem;
+}
+
+.a30-summary {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background: var(--a30-washi);
+  border: 1px solid var(--a30-line);
+}
+
+.a30-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.a30-summary span {
+  color: var(--a30-slate);
+}
+
+.a30-summary strong {
+  text-align: right;
+}
+
+.a30-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.a30-panel {
+  margin-bottom: 2rem;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid var(--a30-line);
+  border-left: 4px solid var(--a30-red);
+}
+
+.a30-panel--success {
+  border-left-color: #1f6b45;
+}
+
+.a30-panel--warning,
+.a30-panel--error {
+  border-left-color: #b00020;
+}
+
+.a30-panel h2,
+.a30-panel h3 {
+  margin-top: 0;
+}
+
+.a30-panel ul {
+  margin: 0.75rem 0 0 1.25rem;
+}
+
+.a30-panel .a30-button {
+  margin: 0.5rem 0.5rem 0 0;
+}
+
+.a30-registration.is-js .a30-step:not(.is-active) {
+  display: none;
+}
+
+@media (max-width: 781px) {
+  .a30-grid,
+  .a30-radio-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .a30-progress {
+    gap: 0.5rem;
+  }
+
+  .a30-progress li {
+    font-size: 0.75rem;
+  }
+
+  .a30-actions {
+    flex-direction: column-reverse;
+  }
+
+  .a30-actions .a30-button {
+    width: 100%;
+  }
+}

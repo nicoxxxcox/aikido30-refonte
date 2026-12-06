@@ -1,0 +1,28 @@
+<!-- wp:template-part {"slug":"header","className":"site-header-wrapper"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"wp--skip-link--target","className":"site-main","layout":{"type":"constrained"}} -->
+<main id="wp--skip-link--target" class="wp-block-group site-main">
+	<!-- wp:query-title {"type":"search","level":1} /-->
+	<!-- wp:search {"label":"Rechercher","buttonText":"Rechercher","placeholder":"Rechercher sur le site…"} /-->
+
+	<!-- wp:query {"queryId":1,"query":{"inherit":true},"className":"post-grid"} -->
+	<div class="wp-block-query post-grid">
+		<!-- wp:post-template -->
+			<!-- wp:group {"className":"post-card","layout":{"type":"default"}} -->
+			<div class="wp-block-group post-card">
+				<!-- wp:post-title {"isLink":true,"level":3} /-->
+				<!-- wp:post-excerpt {"excerptLength":20} /-->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+		<!-- wp:query-pagination -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+	</div>
+	<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

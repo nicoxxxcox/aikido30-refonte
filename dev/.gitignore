@@ -1,0 +1,32 @@
+# Environnement local
+.env
+
+# Sauvegardes
+backups/*
+!backups/.gitkeep
+
+# Médias et fichiers générés
+wp-content/uploads/*
+!wp-content/uploads/.gitkeep
+wp-content/upgrade/
+wp-content/cache/
+wp-content/languages/
+wp-content/debug.log
+wp-content/*.log
+
+# Extensions tierces (installées via `make plugins`)
+wp-content/plugins/*
+!wp-content/plugins/.gitkeep
+
+# Thèmes : seul aikido30 est versionné
+wp-content/themes/*
+!wp-content/themes/aikido30/
+
+# Drop-ins générés par les extensions
+wp-content/db.php
+wp-content/object-cache.php
+wp-content/advanced-cache.php
+
+# Divers
+*.log
+.DS_Store
